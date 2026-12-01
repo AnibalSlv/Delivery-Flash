@@ -14,11 +14,11 @@ func TestProductAndUserServicesUseDatabase(t *testing.T) {
 	defer db.Close()
 
 	productService := NewProductService(db)
-	product, err := productService.CreateProduct("  Manzanas ", 8, 2.5)
+	product, err := productService.CreateProduct("  Manzanas ", "Frutas", 8, 2.5)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if product.Name != "Manzanas" || product.ID == 0 {
+	if product.Name != "Manzanas" || product.Category != "Frutas" || product.ID == 0 {
 		t.Fatalf("created product = %#v", product)
 	}
 
@@ -84,6 +84,53 @@ func TestProductAndUserServicesUseDatabase(t *testing.T) {
 	if stats.ProductCount != 1 || stats.StockUnits != 5 || stats.InventoryValue != 12.5 ||
 		stats.CustomerCount != 1 || stats.PurchaseCount != 1 {
 		t.Fatalf("dashboard stats = %#v", stats)
+	}
+}
+
+func TestProductCRUDAndUniqueNames(t *testing.T) {
+	db, err := database.Open(":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+
+	service := NewProductService(db)
+	created, err := service.CreateProduct("  Café ", "Bebidas", 10, 4.5)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.CreateProduct("café", "Bebidas", 2, 5); err == nil {
+		t.Fatal("expected duplicate product name to be rejected")
+	}
+
+	updated, err := service.UpdateProduct(created.ID, "Café molido", "Despensa", 6, 5.25)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if updated.ID != created.ID || updated.Name != "Café molido" ||
+		updated.Category != "Despensa" || updated.Amount != 6 || updated.Total != 5.25 {
+		t.Fatalf("updated product = %#v", updated)
+	}
+
+	if _, err := service.CreateProduct("Leche", "Lácteos", 3, 2); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.UpdateProduct(created.ID, "Leche", "Lácteos", 6, 5.25); err == nil {
+		t.Fatal("expected update to reject a duplicate product name")
+	}
+
+	if err := service.DeleteProduct(created.ID); err != nil {
+		t.Fatal(err)
+	}
+	products, err := service.GetProducts()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(products) != 1 || products[0].Name != "Leche" {
+		t.Fatalf("products after delete = %#v", products)
+	}
+	if err := service.DeleteProduct(created.ID); err == nil {
+		t.Fatal("expected deleting a missing product to return an error")
 	}
 }
 

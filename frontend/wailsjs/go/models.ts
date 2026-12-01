@@ -23,6 +23,7 @@ export namespace services {
 	export class Product {
 	    ID: number;
 	    Name: string;
+	    Category: string;
 	    Amount: number;
 	    Total: number;
 	
@@ -34,6 +35,7 @@ export namespace services {
 	        if ('string' === typeof source) source = JSON.parse(source);
 	        this.ID = source["ID"];
 	        this.Name = source["Name"];
+	        this.Category = source["Category"];
 	        this.Amount = source["Amount"];
 	        this.Total = source["Total"];
 	    }

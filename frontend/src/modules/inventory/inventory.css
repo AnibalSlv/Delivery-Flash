@@ -374,6 +374,11 @@
     background: var(--surface-hover);
 }
 
+.inventory-delete-action:hover {
+    border-color: #e69b9b;
+    color: #e69b9b;
+}
+
 .inventory-pagination {
     padding: 14px 20px;
     border-top: 1px solid var(--border);

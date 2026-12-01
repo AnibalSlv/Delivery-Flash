@@ -76,6 +76,12 @@
                         </label>
                         <label class="inventory-category">
                             <span class="visually-hidden">Filtrar por categoría</span>
+                            <select id="inventory-category-filter">
+                                <option value="all">Todas las categorías</option>
+                            </select>
+                        </label>
+                        <label class="inventory-category">
+                            <span class="visually-hidden">Filtrar por estado</span>
                             <select id="inventory-stock-filter">
                                 <option value="all">Todos los estados</option>
                                 <option value="available">En stock</option>
@@ -92,9 +98,11 @@
                             <tr>
                                 <th>Producto</th>
                                 <th>ID</th>
+                                <th>Categoría</th>
                                 <th>Precio</th>
                                 <th>Existencias</th>
                                 <th>Estado</th>
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody id="inventory-product-rows"></tbody>
@@ -109,15 +117,16 @@
         </main>
         <dialog id="inventory-product-dialog">
             <form id="inventory-product-form">
-                <h2>Agregar producto a la tienda</h2>
+                <h2 id="inventory-dialog-title">Agregar producto a la tienda</h2>
                 <p>Al guardar, quedará disponible para que los clientes lo compren.</p>
                 <label>Nombre<input name="name" type="text" required /></label>
+                <label>Categoría<input name="category" type="text" required /></label>
                 <label>Existencias<input name="amount" type="number" min="0" step="1" required /></label>
                 <label>Precio<input name="total" type="number" min="0" step="0.01" required /></label>
                 <p id="inventory-form-error" role="alert" hidden></p>
                 <div>
                     <button type="button" id="inventory-cancel-button">Cancelar</button>
-                    <button type="submit">Guardar producto</button>
+                    <button type="submit" id="inventory-save-button">Guardar producto</button>
                 </div>
             </form>
         </dialog>
