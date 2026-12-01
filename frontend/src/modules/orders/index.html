@@ -35,30 +35,29 @@
                 <div>
                     <p class="orders-eyebrow">GESTIÓN DE VENTAS</p>
                     <h1>Pedidos</h1>
-                    <p class="orders-description">Consulta y da seguimiento a tus pedidos.</p>
+                    <p class="orders-description">Compras realizadas por tus clientes.</p>
                 </div>
-                <button class="orders-export-button" type="button">↓ Exportar</button>
             </header>
 
-            <section class="orders-summary" aria-label="Resumen de pedidos">
+            <section class="orders-summary" aria-label="Resumen de compras">
                 <article class="orders-summary-card">
-                    <span>Todos los pedidos</span>
-                    <strong>128</strong>
-                    <small>Este mes</small>
+                    <span>Compras registradas</span>
+                    <strong id="orders-total">0</strong>
+                    <small>Productos comprados</small>
                 </article>
                 <article class="orders-summary-card">
                     <span>Pendientes</span>
-                    <strong>12</strong>
+                    <strong id="orders-pending">0</strong>
                     <small>Por preparar</small>
                 </article>
                 <article class="orders-summary-card">
                     <span>En camino</span>
-                    <strong>8</strong>
+                    <strong id="orders-shipping">0</strong>
                     <small>En reparto</small>
                 </article>
                 <article class="orders-summary-card">
                     <span>Entregados</span>
-                    <strong>108</strong>
+                    <strong id="orders-delivered">0</strong>
                     <small>Completados</small>
                 </article>
             </section>
@@ -66,108 +65,27 @@
             <section class="orders-list" aria-labelledby="orders-list-title">
                 <div class="orders-list-header">
                     <div>
-                        <h2 id="orders-list-title">Lista de pedidos</h2>
-                        <p>Un resumen de los pedidos más recientes.</p>
+                        <h2 id="orders-list-title">Pedidos</h2>
+                        <p>Actualiza el estado de cada producto comprado.</p>
                     </div>
-                    <label class="orders-search">
-                        <span class="visually-hidden">Buscar pedido o cliente</span>
-                        <input type="search" placeholder="Buscar pedido o cliente" />
-                    </label>
                 </div>
-
-                <div class="orders-filters" aria-label="Filtrar por estado">
-                    <button class="is-selected" type="button">Todos <span>128</span></button>
-                    <button type="button">Pendientes <span>12</span></button>
-                    <button type="button">En camino <span>8</span></button>
-                    <button type="button">Entregados <span>108</span></button>
-                </div>
-
                 <div class="orders-table-wrap">
                     <table class="orders-table">
                         <thead>
                             <tr>
-                                <th>Pedido</th>
                                 <th>Cliente</th>
-                                <th>Fecha</th>
-                                <th>Artículos</th>
+                                <th>Correo</th>
+                                <th>Producto</th>
                                 <th>Estado</th>
                                 <th>Total</th>
-                                <th><span class="visually-hidden">Acción</span></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>#FL-1048</strong></td>
-                                <td>
-                                    <span class="orders-customer">María González</span>
-                                    <span class="orders-customer-email">maria.g@email.com</span>
-                                </td>
-                                <td>21 nov, 09:32</td>
-                                <td>3 artículos</td>
-                                <td><span class="order-status status-pending">Pendiente</span></td>
-                                <td><strong>$ 24.50</strong></td>
-                                <td><button type="button" class="order-detail-button">Ver</button></td>
-                            </tr>
-                            <tr>
-                                <td><strong>#FL-1047</strong></td>
-                                <td>
-                                    <span class="orders-customer">Carlos Méndez</span>
-                                    <span class="orders-customer-email">carlos.m@email.com</span>
-                                </td>
-                                <td>21 nov, 09:15</td>
-                                <td>5 artículos</td>
-                                <td><span class="order-status status-shipping">En camino</span></td>
-                                <td><strong>$ 48.20</strong></td>
-                                <td><button type="button" class="order-detail-button">Ver</button></td>
-                            </tr>
-                            <tr>
-                                <td><strong>#FL-1046</strong></td>
-                                <td>
-                                    <span class="orders-customer">Lucía Ramírez</span>
-                                    <span class="orders-customer-email">lucia.r@email.com</span>
-                                </td>
-                                <td>21 nov, 08:54</td>
-                                <td>2 artículos</td>
-                                <td><span class="order-status status-delivered">Entregado</span></td>
-                                <td><strong>$ 16.75</strong></td>
-                                <td><button type="button" class="order-detail-button">Ver</button></td>
-                            </tr>
-                            <tr>
-                                <td><strong>#FL-1045</strong></td>
-                                <td>
-                                    <span class="orders-customer">Andrés Pérez</span>
-                                    <span class="orders-customer-email">andres.p@email.com</span>
-                                </td>
-                                <td>21 nov, 08:40</td>
-                                <td>4 artículos</td>
-                                <td><span class="order-status status-delivered">Entregado</span></td>
-                                <td><strong>$ 32.00</strong></td>
-                                <td><button type="button" class="order-detail-button">Ver</button></td>
-                            </tr>
-                            <tr>
-                                <td><strong>#FL-1044</strong></td>
-                                <td>
-                                    <span class="orders-customer">Sofía Torres</span>
-                                    <span class="orders-customer-email">sofia.t@email.com</span>
-                                </td>
-                                <td>20 nov, 18:26</td>
-                                <td>1 artículo</td>
-                                <td><span class="order-status status-cancelled">Cancelado</span></td>
-                                <td><strong>$ 8.90</strong></td>
-                                <td><button type="button" class="order-detail-button">Ver</button></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="orders-rows"></tbody>
                     </table>
+                    <p id="orders-load-error" role="alert" hidden></p>
                 </div>
-
-                <footer class="orders-pagination">
-                    <span>Mostrando 5 de 128 pedidos</span>
-                    <div>
-                        <button type="button" disabled>Anterior</button>
-                        <button type="button">Siguiente</button>
-                    </div>
-                </footer>
             </section>
         </main>
+        <script src="/modules/orders/orders.js"></script>
     </body>
 </html>

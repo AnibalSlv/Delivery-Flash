@@ -1,15 +1,9 @@
-// ==========================================
-// 1. CONFIGURACIÓN Y SELECTORES GLOBALES
-// ==========================================
 const nameElement = document.getElementById("name");
 const greetBtn = document.getElementById("btnGreet");
 const resultElement = document.getElementById("result");
 
-const primaryColor = "#495057";
 const secondaryColor = "#adb5bd";
 const textColor = "#e9ecef";
-
-// Paleta de colores para las porciones de la gráfica circular
 const chartPalette = [
   "#000000",
   "#343a40",
@@ -45,101 +39,47 @@ if (greetBtn) {
   });
 }
 
-// ==========================================
-// 2. GRÁFICA DE VENTAS MENSUALES (LÍNEA)
-// ==========================================
-const ctxVentas = document.getElementById("miGrafica").getContext("2d");
-
-const miGrafica = new Chart(ctxVentas, {
-  type: "line",
-  data: {
-    labels: [
-      "Enero",
-      "Febrero",
-      "Marzo",
-      "Abril",
-      "Mayo",
-      "Junio",
-      "Julio",
-      "Agosto",
-      "Septiembre",
-      "Octubre",
-      "Noviembre",
-      "Diciembre",
-    ],
-    datasets: [
-      {
-        label: "Ventas Mensuales",
-        data: [12, 19, 8, 15, 22, 3, 2, 20, 40, 0, 10, 12],
-        borderColor: primaryColor,
-        backgroundColor: "rgba(236, 243, 158, 0.1)",
-        borderWidth: 2,
-        tension: 0.3,
-        fill: true,
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: {
-        labels: {
-          color: textColor,
-          font: { size: 14 },
-        },
-      },
-    },
-    scales: {
-      y: {
-        beginAtZero: true,
-        ticks: { color: textColor },
-      },
-      x: {
-        ticks: { color: textColor },
-      },
-    },
-  },
+const moneyFormat = new Intl.NumberFormat("es-US", {
+  style: "currency",
+  currency: "USD",
 });
 
-// ==========================================
-// 3. GRÁFICA CIRCULAR DE TOP PRODUCTOS (DONA)
-// ==========================================
-let graficaTopProductos = null; // Variable para controlar la instancia y evitar duplicados
+function renderChart(canvasId, config) {
+  const canvas = document.getElementById(canvasId);
+  if (canvas && window.Chart) {
+    new Chart(canvas.getContext("2d"), config);
+  }
+}
 
-async function cargarTopProductosJSON() {
+async function loadDashboard() {
   try {
-    // Obtenemos los datos desde tu servicio en Go
-    const productos = await window.go.services.ProductService.GetProductTop();
+    const [products, topProducts, stats, users] = await Promise.all([
+      window.go.services.ProductService.GetProducts(),
+      window.go.services.ProductService.GetProductTop(),
+      window.go.services.ProductService.GetDashboardStats(),
+      window.go.services.UserService.GetUsers(),
+    ]);
+    const emptyMessage = document.getElementById("dashboard-products-empty");
+    if (emptyMessage) emptyMessage.hidden = products.length > 0;
 
-    if (!productos || productos.length === 0) return;
+    const inventoryValue = document.getElementById("dashboard-inventory-value");
+    const productCount = document.getElementById("dashboard-product-count");
+    const customerCount = document.getElementById("dashboard-customer-count");
+    if (inventoryValue) inventoryValue.textContent = moneyFormat.format(stats.InventoryValue);
+    if (productCount) productCount.textContent = stats.ProductCount;
+    if (customerCount) customerCount.textContent = stats.CustomerCount;
+    const purchaseCount = document.getElementById("dashboard-purchase-count");
+    if (purchaseCount) purchaseCount.textContent = stats.PurchaseCount;
 
-    // Extraemos nombres y precios para Chart.js
-    const labels = productos.map((item) => item.Name);
-    const dataValues = productos.map((item) => item.Price);
-
-    const canvasElement = document.getElementById("topProductosGrafica");
-    if (!canvasElement) return;
-
-    const ctxTop = canvasElement.getContext("2d");
-
-    // Si ya existía una gráfica previa, la destruimos antes de recrearla
-    if (graficaTopProductos) {
-      graficaTopProductos.destroy();
-    }
-
-    // Creamos la gráfica circular tipo 'doughnut'
-    graficaTopProductos = new Chart(ctxTop, {
-      type: "doughnut",
+    renderChart("miGrafica", {
+      type: "bar",
       data: {
-        labels: labels,
+        labels: products.map((product) => product.Name),
         datasets: [
           {
-            label: "Top Productos",
-            data: dataValues,
-            backgroundColor: chartPalette,
-            borderColor: secondaryColor,
-            borderWidth: 2,
+            label: "Existencias",
+            data: products.map((product) => product.Amount),
+            backgroundColor: "rgba(193, 243, 107, 0.65)",
           },
         ],
       },
@@ -147,27 +87,78 @@ async function cargarTopProductosJSON() {
         responsive: true,
         maintainAspectRatio: false,
         plugins: {
-          legend: {
-            position: "bottom",
-            labels: {
-              color: textColor,
-              boxWidth: 12,
-              font: { size: 11 },
-            },
-          },
-          title: {
-            display: true,
-            text: "Top Productos",
-            color: textColor,
-            font: { size: 14 },
-          },
+          legend: { labels: { color: textColor } },
+        },
+        scales: {
+          y: { beginAtZero: true, ticks: { color: textColor } },
+          x: { ticks: { color: textColor } },
         },
       },
     });
+
+    if (topProducts.length > 0) {
+      renderChart("topProductosGrafica", {
+        type: "doughnut",
+        data: {
+          labels: topProducts.map((product) => product.Name),
+          datasets: [
+            {
+              label: "Precio",
+              data: topProducts.map((product) => product.Price),
+              backgroundColor: chartPalette,
+              borderColor: secondaryColor,
+              borderWidth: 2,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: { color: textColor, boxWidth: 12, font: { size: 11 } },
+            },
+            title: {
+              display: true,
+              text: "Productos por precio",
+              color: textColor,
+              font: { size: 14 },
+            },
+          },
+        },
+      });
+    }
+
+    const customerRows = document.getElementById("dashboard-customer-rows");
+    if (customerRows) {
+      customerRows.replaceChildren();
+      users.slice(0, 5).forEach((user) => {
+        const row = document.createElement("tr");
+        [user.Name, user.Email, user.Telephone, user.Direction].forEach((value) => {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        });
+        customerRows.append(row);
+      });
+      if (customerRows.childElementCount === 0) {
+        const row = document.createElement("tr");
+        const cell = document.createElement("td");
+        cell.colSpan = 4;
+        cell.textContent = "Aún no hay clientes registrados.";
+        row.append(cell);
+        customerRows.append(row);
+      }
+    }
   } catch (err) {
-    console.error("Error al cargar la gráfica circular de productos:", err);
+    const errorMessage = document.getElementById("dashboard-load-error");
+    if (errorMessage) {
+      errorMessage.textContent = `No se pudieron cargar los datos del dashboard: ${err}`;
+      errorMessage.hidden = false;
+    }
+    console.error("Error al cargar el dashboard:", err);
   }
 }
 
-// Ejecutar la función automáticamente al cargar el script
-cargarTopProductosJSON();
+loadDashboard();

@@ -3,6 +3,7 @@ package main
 import (
 	"embed"
 	"flash/backend"
+	"log"
 
 	"github.com/wailsapp/wails/v2"
 	"github.com/wailsapp/wails/v2/pkg/options"
@@ -16,10 +17,19 @@ func main() {
 	// Create an instance of the app structure
 	app := NewApp()
 
-	BackendManager := backend.NewBackendManager()
+	backendManager, err := backend.NewBackendManager()
+	if err != nil {
+		log.Printf("Error connecting to database: %v", err)
+		return
+	}
+	defer func() {
+		if err := backendManager.Close(); err != nil {
+			log.Printf("Error closing database: %v", err)
+		}
+	}()
 
 	// Create application with options
-	err := wails.Run(&options.App{
+	err = wails.Run(&options.App{
 		Title:  "Ecco-Flash",
 		Width:  1024,
 		Height: 768,
@@ -30,11 +40,13 @@ func main() {
 		OnStartup:        app.startup,
 		Bind: []interface{}{
 			app,
-			BackendManager.Product,
+			backendManager.Product,
+			backendManager.User,
+			backendManager.Purchase,
 		},
 	})
 
 	if err != nil {
-		println("Error:", err.Error())
+		log.Printf("Error: %v", err)
 	}
 }

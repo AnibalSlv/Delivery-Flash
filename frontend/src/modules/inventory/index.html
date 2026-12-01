@@ -37,28 +37,28 @@
                     <h1>Inventario</h1>
                     <p class="inventory-description">Administra tus productos y revisa sus existencias.</p>
                 </div>
-                <button class="inventory-add-button" type="button">+ Agregar producto</button>
+                <button class="inventory-add-button" id="inventory-add-button" type="button">+ Agregar producto</button>
             </header>
 
             <section class="inventory-summary" aria-label="Resumen de inventario">
                 <article class="inventory-summary-card">
                     <span>Productos totales</span>
-                    <strong>248</strong>
+                    <strong id="inventory-product-count">0</strong>
                     <small>En el catálogo</small>
                 </article>
                 <article class="inventory-summary-card">
                     <span>En stock</span>
-                    <strong>216</strong>
+                    <strong id="inventory-stock-total">0</strong>
                     <small>Disponibles</small>
                 </article>
                 <article class="inventory-summary-card inventory-low-card">
                     <span>Stock bajo</span>
-                    <strong>24</strong>
+                    <strong id="inventory-low-stock">0</strong>
                     <small>Requieren atención</small>
                 </article>
                 <article class="inventory-summary-card inventory-out-card">
                     <span>Agotados</span>
-                    <strong>8</strong>
+                    <strong id="inventory-out-of-stock">0</strong>
                     <small>Sin existencias</small>
                 </article>
             </section>
@@ -76,12 +76,11 @@
                         </label>
                         <label class="inventory-category">
                             <span class="visually-hidden">Filtrar por categoría</span>
-                            <select>
-                                <option>Todas las categorías</option>
-                                <option>Bebidas</option>
-                                <option>Despensa</option>
-                                <option>Lácteos</option>
-                                <option>Panadería</option>
+                            <select id="inventory-stock-filter">
+                                <option value="all">Todos los estados</option>
+                                <option value="available">En stock</option>
+                                <option value="low">Stock bajo</option>
+                                <option value="empty">Agotados</option>
                             </select>
                         </label>
                     </div>
@@ -92,112 +91,36 @@
                         <thead>
                             <tr>
                                 <th>Producto</th>
-                                <th>Categoría</th>
-                                <th>SKU</th>
+                                <th>ID</th>
                                 <th>Precio</th>
                                 <th>Existencias</th>
                                 <th>Estado</th>
-                                <th><span class="visually-hidden">Acción</span></th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td>
-                                    <span class="inventory-product">
-                                        <span class="inventory-product-icon product-cola" aria-hidden="true">🥤</span>
-                                        <span>Gaseosa Cola<small>Botella · 1.5 L</small></span>
-                                    </span>
-                                </td>
-                                <td>Bebidas</td>
-                                <td>BE-001</td>
-                                <td><strong>$ 2.50</strong></td>
-                                <td>
-                                    <span class="inventory-quantity">42 unidades</span>
-                                    <span class="inventory-stock-track"><span style="width: 84%"></span></span>
-                                </td>
-                                <td><span class="inventory-status inventory-available">En stock</span></td>
-                                <td><button class="inventory-action" type="button" aria-label="Más opciones para Gaseosa Cola">···</button></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <span class="inventory-product">
-                                        <span class="inventory-product-icon product-milk" aria-hidden="true">🥛</span>
-                                        <span>Leche entera<small>Cartón · 1 L</small></span>
-                                    </span>
-                                </td>
-                                <td>Lácteos</td>
-                                <td>LA-014</td>
-                                <td><strong>$ 1.80</strong></td>
-                                <td>
-                                    <span class="inventory-quantity">8 unidades</span>
-                                    <span class="inventory-stock-track low"><span style="width: 22%"></span></span>
-                                </td>
-                                <td><span class="inventory-status inventory-low">Stock bajo</span></td>
-                                <td><button class="inventory-action" type="button" aria-label="Más opciones para Leche entera">···</button></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <span class="inventory-product">
-                                        <span class="inventory-product-icon product-bread" aria-hidden="true">🍞</span>
-                                        <span>Pan artesanal<small>Panadería · 500 g</small></span>
-                                    </span>
-                                </td>
-                                <td>Panadería</td>
-                                <td>PA-006</td>
-                                <td><strong>$ 3.20</strong></td>
-                                <td>
-                                    <span class="inventory-quantity">0 unidades</span>
-                                    <span class="inventory-stock-track empty"><span></span></span>
-                                </td>
-                                <td><span class="inventory-status inventory-empty">Agotado</span></td>
-                                <td><button class="inventory-action" type="button" aria-label="Más opciones para Pan artesanal">···</button></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <span class="inventory-product">
-                                        <span class="inventory-product-icon product-coffee" aria-hidden="true">☕</span>
-                                        <span>Café molido<small>Paquete · 250 g</small></span>
-                                    </span>
-                                </td>
-                                <td>Despensa</td>
-                                <td>DE-022</td>
-                                <td><strong>$ 5.40</strong></td>
-                                <td>
-                                    <span class="inventory-quantity">31 unidades</span>
-                                    <span class="inventory-stock-track"><span style="width: 62%"></span></span>
-                                </td>
-                                <td><span class="inventory-status inventory-available">En stock</span></td>
-                                <td><button class="inventory-action" type="button" aria-label="Más opciones para Café molido">···</button></td>
-                            </tr>
-                            <tr>
-                                <td>
-                                    <span class="inventory-product">
-                                        <span class="inventory-product-icon product-rice" aria-hidden="true">🍚</span>
-                                        <span>Arroz blanco<small>Bolsa · 1 kg</small></span>
-                                    </span>
-                                </td>
-                                <td>Despensa</td>
-                                <td>DE-031</td>
-                                <td><strong>$ 2.10</strong></td>
-                                <td>
-                                    <span class="inventory-quantity">5 unidades</span>
-                                    <span class="inventory-stock-track low"><span style="width: 14%"></span></span>
-                                </td>
-                                <td><span class="inventory-status inventory-low">Stock bajo</span></td>
-                                <td><button class="inventory-action" type="button" aria-label="Más opciones para Arroz blanco">···</button></td>
-                            </tr>
-                        </tbody>
+                        <tbody id="inventory-product-rows"></tbody>
                     </table>
+                    <p id="inventory-load-error" role="alert" hidden></p>
                 </div>
 
                 <footer class="inventory-pagination">
-                    <span>Mostrando 5 de 248 productos</span>
-                    <div>
-                        <button type="button" disabled>Anterior</button>
-                        <button type="button">Siguiente</button>
-                    </div>
+                    <span id="inventory-product-count-label">0 productos</span>
                 </footer>
             </section>
         </main>
+        <dialog id="inventory-product-dialog">
+            <form id="inventory-product-form">
+                <h2>Agregar producto a la tienda</h2>
+                <p>Al guardar, quedará disponible para que los clientes lo compren.</p>
+                <label>Nombre<input name="name" type="text" required /></label>
+                <label>Existencias<input name="amount" type="number" min="0" step="1" required /></label>
+                <label>Precio<input name="total" type="number" min="0" step="0.01" required /></label>
+                <p id="inventory-form-error" role="alert" hidden></p>
+                <div>
+                    <button type="button" id="inventory-cancel-button">Cancelar</button>
+                    <button type="submit">Guardar producto</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="/modules/inventory/inventory.js"></script>
     </body>
 </html>

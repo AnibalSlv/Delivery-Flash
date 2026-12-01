@@ -29,73 +29,56 @@
         <section id="summary">
             <div class="data">
                 <div>
-                    <p class="sub-title">Ingresos totales</p>
-                    <p class="text-data">$1234,5</p>
-                    <p class="comparison">+12.8% vs semana pasada</p>
+                    <p class="sub-title">Valor del inventario</p>
+                    <p class="text-data" id="dashboard-inventory-value">—</p>
+                    <p class="comparison">Existencias por precio</p>
                 </div>
             </div>
             <div class="data">
                 <div>
-                    <p class="sub-title">Pedidos recibidos</p>
-                    <p class="text-data">123</p>
-                    <p class="comparison">-12% vs semana pasada</p>
+                    <p class="sub-title">Productos</p>
+                    <p class="text-data" id="dashboard-product-count">—</p>
+                    <p class="comparison">En el catálogo</p>
                 </div>
             </div>
             <div class="data">
                 <div>
-                    <p class="sub-title">Clientes nuevos</p>
-                    <p class="text-data">12</p>
-                    <p class="comparison">2.2% vs semana pasada</p>
+                    <p class="sub-title">Clientes registrados</p>
+                    <p class="text-data" id="dashboard-customer-count">—</p>
+                    <p class="comparison">En la base de datos</p>
                 </div>
             </div>
             <div class="data">
                 <div>
-                    <p class="sub-title">Calificacion media</p>
-                    <p class="text-data">4.8</p>
-                    <p class="comparison">-0.1% vs semana pasada</p>
+                    <p class="sub-title">Compras registradas</p>
+                    <p class="text-data" id="dashboard-purchase-count">—</p>
+                    <p class="comparison">Productos vendidos</p>
                 </div>
             </div>
         </section>
         <section id="primary">
             <div id="graph">
-                <canvas id="miGrafica"></canvas>
+                <canvas id="miGrafica" aria-label="Existencias por producto"></canvas>
             </div>
             <div id="list-sales">
                 <canvas id="topProductosGrafica"></canvas>
             </div>
         </section>
+        <p id="dashboard-products-empty" hidden>No hay productos para mostrar.</p>
+        <p id="dashboard-load-error" role="alert" hidden></p>
         <section id="secondary">
             <div id="history">
                 <table>
-                    <caption>Ultimos Pedidos</caption>
+                    <caption>Clientes recientes</caption>
                     <thead>
                         <tr>
-                            <th>Orden</th>
                             <th>Cliente</th>
-                            <th>Articulos</th>
-                            <th>Hora</th>
-                            <th>Estado</th>
-                            <th>Total</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Dirección</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>#910AF3</td>
-                            <td>Usuario 1</td>
-                            <td>4</td>
-                            <td>22:30</td>
-                            <td>Pendiente</td>
-                            <td>20$</td>
-                        </tr>
-                        <tr>
-                            <td>#910AF3</td>
-                            <td>Usuario 1</td>
-                            <td>4</td>
-                            <td>22:30</td>
-                            <td>Pendiente</td>
-                            <td>20$</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="dashboard-customer-rows"></tbody>
                 </table>
             </div>
         </section>
