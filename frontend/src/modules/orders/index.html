@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pedidos | Ecco-Flash</title>
+        <link href="/main.css" rel="stylesheet" />
+        <link href="/modules/orders/orders.css" rel="stylesheet" />
+    </head>
+    <body class="orders-page">
+        <nav>
+            <div id="nav-header">
+                <p id="nav-title">Ecco-Flash</p>
+                <div id="container-user"></div>
+                <p id="user-name">Usuario</p>
+            </div>
+            <hr />
+            <ul id="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/modules/dashboard/index.html">Dashboard</a></li>
+                <li><a href="/modules/orders/index.html" aria-current="page">Pedidos</a></li>
+                <li><a href="/modules/inventory/index.html">Inventario</a></li>
+            </ul>
+            <div id="nav-footer">
+                <ul>
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Gráficos</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main id="orders-main">
+            <header class="orders-header">
+                <div>
+                    <p class="orders-eyebrow">GESTIÓN DE VENTAS</p>
+                    <h1>Pedidos</h1>
+                    <p class="orders-description">Compras realizadas por tus clientes.</p>
+                </div>
+            </header>
+
+            <section class="orders-summary" aria-label="Resumen de compras">
+                <article class="orders-summary-card">
+                    <span>Compras registradas</span>
+                    <strong id="orders-total">0</strong>
+                    <small>Productos comprados</small>
+                </article>
+                <article class="orders-summary-card">
+                    <span>Pendientes</span>
+                    <strong id="orders-pending">0</strong>
+                    <small>Por preparar</small>
+                </article>
+                <article class="orders-summary-card">
+                    <span>En camino</span>
+                    <strong id="orders-shipping">0</strong>
+                    <small>En reparto</small>
+                </article>
+                <article class="orders-summary-card">
+                    <span>Entregados</span>
+                    <strong id="orders-delivered">0</strong>
+                    <small>Completados</small>
+                </article>
+            </section>
+
+            <section class="orders-list" aria-labelledby="orders-list-title">
+                <div class="orders-list-header">
+                    <div>
+                        <h2 id="orders-list-title">Pedidos</h2>
+                        <p>Actualiza el estado de cada producto comprado.</p>
+                    </div>
+                </div>
+                <div class="orders-table-wrap">
+                    <table class="orders-table">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Correo</th>
+                                <th>Producto</th>
+                                <th>Estado</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-rows"></tbody>
+                    </table>
+                    <p id="orders-load-error" role="alert" hidden></p>
+                </div>
+            </section>
+        </main>
+        <script src="/modules/orders/orders.js"></script>
+    </body>
+</html>

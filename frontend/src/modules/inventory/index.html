@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Inventario | Ecco-Flash</title>
+        <link href="/main.css" rel="stylesheet" />
+        <link href="/modules/inventory/inventory.css" rel="stylesheet" />
+    </head>
+    <body class="inventory-page">
+        <nav>
+            <div id="nav-header">
+                <p id="nav-title">Ecco-Flash</p>
+                <div id="container-user"></div>
+                <p id="user-name">Usuario</p>
+            </div>
+            <hr />
+            <ul id="nav-links">
+                <li><a href="/index.html">Inicio</a></li>
+                <li><a href="/modules/dashboard/index.html">Dashboard</a></li>
+                <li><a href="/modules/orders/index.html">Pedidos</a></li>
+                <li><a href="/modules/inventory/index.html" aria-current="page">Inventario</a></li>
+            </ul>
+            <div id="nav-footer">
+                <ul>
+                    <li><a href="/index.html">Inicio</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Gráficos</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main id="inventory-main">
+            <header class="inventory-header">
+                <div>
+                    <p class="inventory-eyebrow">CATÁLOGO</p>
+                    <h1>Inventario</h1>
+                    <p class="inventory-description">Administra tus productos y revisa sus existencias.</p>
+                </div>
+                <button class="inventory-add-button" id="inventory-add-button" type="button">+ Agregar producto</button>
+            </header>
+
+            <section class="inventory-summary" aria-label="Resumen de inventario">
+                <article class="inventory-summary-card">
+                    <span>Productos totales</span>
+                    <strong id="inventory-product-count">0</strong>
+                    <small>En el catálogo</small>
+                </article>
+                <article class="inventory-summary-card">
+                    <span>En stock</span>
+                    <strong id="inventory-stock-total">0</strong>
+                    <small>Disponibles</small>
+                </article>
+                <article class="inventory-summary-card inventory-low-card">
+                    <span>Stock bajo</span>
+                    <strong id="inventory-low-stock">0</strong>
+                    <small>Requieren atención</small>
+                </article>
+                <article class="inventory-summary-card inventory-out-card">
+                    <span>Agotados</span>
+                    <strong id="inventory-out-of-stock">0</strong>
+                    <small>Sin existencias</small>
+                </article>
+            </section>
+
+            <section class="inventory-list" aria-labelledby="inventory-list-title">
+                <div class="inventory-list-header">
+                    <div>
+                        <h2 id="inventory-list-title">Productos</h2>
+                        <p>Consulta las existencias de tus productos.</p>
+                    </div>
+                    <div class="inventory-tools">
+                        <label class="inventory-search">
+                            <span class="visually-hidden">Buscar producto</span>
+                            <input type="search" placeholder="Buscar producto" />
+                        </label>
+                        <label class="inventory-category">
+                            <span class="visually-hidden">Filtrar por categoría</span>
+                            <select id="inventory-category-filter">
+                                <option value="all">Todas las categorías</option>
+                            </select>
+                        </label>
+                        <label class="inventory-category">
+                            <span class="visually-hidden">Filtrar por estado</span>
+                            <select id="inventory-stock-filter">
+                                <option value="all">Todos los estados</option>
+                                <option value="available">En stock</option>
+                                <option value="low">Stock bajo</option>
+                                <option value="empty">Agotados</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="inventory-table-wrap">
+                    <table class="inventory-table">
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>ID</th>
+                                <th>Categoría</th>
+                                <th>Precio</th>
+                                <th>Existencias</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-product-rows"></tbody>
+                    </table>
+                    <p id="inventory-load-error" role="alert" hidden></p>
+                </div>
+
+                <footer class="inventory-pagination">
+                    <span id="inventory-product-count-label">0 productos</span>
+                </footer>
+            </section>
+        </main>
+        <dialog id="inventory-product-dialog">
+            <form id="inventory-product-form">
+                <h2 id="inventory-dialog-title">Agregar producto a la tienda</h2>
+                <p>Al guardar, quedará disponible para que los clientes lo compren.</p>
+                <label>Nombre<input name="name" type="text" required /></label>
+                <label>Categoría<input name="category" type="text" required /></label>
+                <label>Existencias<input name="amount" type="number" min="0" step="1" required /></label>
+                <label>Precio<input name="total" type="number" min="0" step="0.01" required /></label>
+                <p id="inventory-form-error" role="alert" hidden></p>
+                <div>
+                    <button type="button" id="inventory-cancel-button">Cancelar</button>
+                    <button type="submit" id="inventory-save-button">Guardar producto</button>
+                </div>
+            </form>
+        </dialog>
+        <script src="/modules/inventory/inventory.js"></script>
+    </body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Inicio | Ecco-Flash</title>
+        <link href="/main.css" rel="stylesheet" />
+        <link href="/customer-home.css" rel="stylesheet" />
+    </head>
+    <body class="customer-home-page">
+        <nav class="store-nav">
+            <a class="store-brand" href="/index.html">Ecco<span>Flash</span></a>
+            <ul class="store-links">
+                <li><a href="/index.html" aria-current="page">Inicio</a></li>
+                <li><a href="#products">Productos</a></li>
+                <li><a href="#offers">Ofertas</a></li>
+            </ul>
+            <div class="store-nav-actions">
+                <a class="store-wishlist-link" href="#products">♡ <span>Favoritos</span></a>
+                <button class="store-cart-button" id="open-cart" type="button" aria-controls="cart-panel" aria-expanded="false">
+                    🛒 Carrito <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+                </button>
+                <a class="store-dashboard-link" href="/modules/dashboard/index.html">Dashboard</a>
+            </div>
+        </nav>
+
+        <main class="store-main">
+            <section class="store-hero" id="offers">
+                <div class="store-hero-copy">
+                    <span class="store-pill">FRESCO, RÁPIDO Y CERCA DE TI</span>
+                    <h1>Lo que necesitas,<br />a un <span>Flash</span> de distancia.</h1>
+                    <p>Encuentra tus productos favoritos y disfruta de una compra sencilla, todos los días.</p>
+                    <a class="store-primary-button" href="#products">Explorar productos <span>→</span></a>
+                </div>
+                <div class="store-hero-art" aria-hidden="true">
+                    <span class="hero-orbit orbit-one"></span>
+                    <span class="hero-orbit orbit-two"></span>
+                    <span class="hero-sparkle">✦</span>
+                    <span class="hero-bag">🛍️</span>
+                </div>
+            </section>
+
+            <section class="store-products" id="products" aria-labelledby="products-title">
+                <div class="store-section-heading">
+                    <div>
+                        <span class="store-kicker">CATÁLOGO</span>
+                        <h2 id="products-title">Productos disponibles</h2>
+                    </div>
+                    <label class="store-search">
+                        <span class="visually-hidden">Buscar productos</span>
+                        <input id="product-search" type="search" placeholder="Buscar productos..." />
+                    </label>
+                </div>
+                <div class="store-product-grid" id="store-product-grid">
+                    <p class="store-no-results" id="no-products" hidden>No encontramos productos con ese nombre.</p>
+                    <p class="store-no-results" id="product-load-error" hidden role="alert"></p>
+                </div>
+            </section>
+
+            <footer class="store-footer">
+                <a class="store-brand" href="/index.html">Ecco<span>Flash</span></a>
+                <p>Tu compra diaria, más fácil y más cerca.</p>
+                <a href="/modules/dashboard/index.html">Acceso de desarrollo: Dashboard</a>
+            </footer>
+        </main>
+
+        <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+        <aside class="cart-panel" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden>
+            <header class="cart-header">
+                <div>
+                    <span class="store-kicker">TU COMPRA</span>
+                    <h2 id="cart-title">Carrito <span id="cart-title-count">(0)</span></h2>
+                </div>
+                <button class="cart-close" id="close-cart" type="button" aria-label="Cerrar carrito">×</button>
+            </header>
+            <div class="cart-view" id="cart-view">
+                <div class="cart-items" id="cart-items"></div>
+                <footer class="cart-footer">
+                    <div class="cart-subtotal"><span>Subtotal</span><strong id="cart-subtotal">$ 0.00</strong></div>
+                    <p>El envío se calcula al finalizar la compra.</p>
+                    <button class="cart-checkout" id="checkout-button" type="button" disabled>Finalizar compra</button>
+                    <small>Completa tus datos para registrar la compra.</small>
+                </footer>
+            </div>
+            <section class="checkout-view" id="checkout-view" aria-labelledby="checkout-title" hidden>
+                <button class="checkout-back" id="back-to-cart" type="button">← Volver al carrito</button>
+                <h2 id="checkout-title">Datos de entrega</h2>
+                <p class="checkout-description">Completa tus datos para registrar los productos de tu carrito.</p>
+                <form id="checkout-form">
+                    <label>
+                        Nombre completo
+                        <input name="name" type="text" autocomplete="name" placeholder="Tu nombre" required />
+                    </label>
+                    <label>
+                        Correo electrónico
+                        <input name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" required />
+                    </label>
+                    <label>
+                        Teléfono
+                        <input name="phone" type="tel" autocomplete="tel" placeholder="Tu teléfono" required />
+                    </label>
+                    <label>
+                        Dirección de entrega
+                        <textarea name="address" autocomplete="street-address" rows="3" placeholder="Calle, número, ciudad" required></textarea>
+                    </label>
+                    <div class="checkout-total">
+                        <span>Total de productos</span>
+                        <strong id="checkout-total">$ 0.00</strong>
+                    </div>
+                    <button class="cart-checkout" type="submit">Confirmar compra</button>
+                    <p class="checkout-message" id="checkout-message" role="status" hidden></p>
+                </form>
+            </section>
+        </aside>
+        <script src="/customer-home.js"></script>
+    </body>
+</html>
